@@ -1,0 +1,462 @@
+:root {
+  /* Midnight Sky Palette */
+  --sky-abyss: #040713;
+  --sky-deep: #070d21;
+  --sky-mid: #0e1838;
+  --sky-soft: #1a2854;
+  --sky-indigo: #2d427e;
+
+  --moon-pure: #f4f7ff;
+  --moon-soft: #cfd9f2;
+  --moon-muted: #92a4cf;
+  --moon-line: rgba(207, 217, 242, 0.16);
+
+  --gold-bright: #fae7be;
+  --gold-main: #e3c284;
+  --gold-warm: #c79f59;
+  --gold-dim: rgba(227, 194, 132, 0.24);
+  --gold-glow: rgba(227, 194, 132, 0.34);
+
+  --lotus-pearl: #f5f7ff;
+  --lotus-blue: #9cb6eb;
+
+  --surface-glass: rgba(11, 18, 42, 0.62);
+  --surface-card: rgba(14, 22, 50, 0.72);
+  --surface-border: rgba(227, 194, 132, 0.2);
+  --surface-highlight: rgba(244, 247, 255, 0.08);
+  --shadow-deep: 0 24px 64px rgba(2, 5, 16, 0.68);
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  background: var(--sky-abyss);
+  color: var(--moon-pure);
+}
+
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(45, 66, 126, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(199, 159, 89, 0.09) 0%, transparent 42%),
+    var(--sky-abyss);
+  color: var(--moon-pure);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ─── Mobile-first App Shell ─── */
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(46, 70, 134, 0.45) 0%, rgba(10, 16, 38, 0.9) 55%, var(--sky-abyss) 100%);
+  isolation: isolate;
+}
+
+@media (min-width: 431px) {
+  body {
+    padding: 18px 0;
+  }
+  .app-shell {
+    height: min(92dvh, 880px);
+    border-radius: 38px;
+    border: 1px solid rgba(207, 217, 242, 0.14);
+    box-shadow:
+      0 32px 90px rgba(0, 0, 0, 0.72),
+      0 0 100px rgba(56, 86, 168, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateZ(0);
+  }
+}
+
+.app-shell__scroll {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 2;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-shell__stage-wrap {
+  width: 100%;
+  min-height: 100%;
+}
+
+/* ─── Celestial Background Layers ─── */
+.sky-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 12%, rgba(205, 221, 255, 0.16) 0%, rgba(74, 102, 174, 0.08) 20%, transparent 48%),
+    radial-gradient(ellipse 85% 55% at 50% 108%, rgba(199, 159, 89, 0.12) 0%, transparent 55%),
+    linear-gradient(180deg, #09112b 0%, #070d20 48%, #040713 100%);
+}
+
+.sky-moon-glow {
+  position: absolute;
+  top: -72px;
+  right: -54px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 232, 255, 0.22) 0%, rgba(128, 158, 224, 0.08) 38%, transparent 72%);
+  filter: blur(8px);
+}
+
+.sky-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sky-star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--moon-pure);
+  opacity: 0.35;
+  animation: twinkle var(--twinkle-dur, 4s) var(--twinkle-delay, 0s) infinite ease-in-out;
+}
+
+.sky-star--gold {
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(250, 231, 190, 0.65);
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: var(--min-op, 0.16);
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: var(--max-op, 0.85);
+    transform: scale(1.25);
+  }
+}
+
+/* Gentle shooting star */
+.shooting-star {
+  position: absolute;
+  top: 16%;
+  left: -120px;
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 247, 255, 0.8), var(--gold-bright));
+  opacity: 0;
+  transform: rotate(22deg);
+  animation: shoot 11s 3s infinite ease-out;
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(22deg);
+  }
+  3% { opacity: 0.9; }
+  12% {
+    opacity: 0;
+    transform: translate(520px, 210px) rotate(22deg);
+  }
+  100% { opacity: 0; }
+}
+
+/* ─── Minimal Chapter Indicator ─── */
+.chapter-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: max(14px, env(safe-area-inset-top)) 20px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 9, 24, 0.92) 0%, rgba(5, 9, 24, 0.58) 56%, transparent 100%);
+}
+
+.chapter-dot {
+  width: 16px;
+  height: 2px;
+  border-radius: 99px;
+  background: rgba(207, 217, 242, 0.16);
+  transition: all 0.5s var(--ease-smooth);
+}
+
+.chapter-dot--done {
+  background: rgba(227, 194, 132, 0.45);
+}
+
+.chapter-dot--active {
+  width: 28px;
+  background: linear-gradient(90deg, var(--gold-main), var(--moon-pure));
+  box-shadow: 0 0 10px rgba(227, 194, 132, 0.48);
+}
+
+/* ─── Stage Layout ─── */
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 46px 18px 28px;
+}
+
+.stage--scroll {
+  justify-content: flex-start;
+  padding-top: 48px;
+  padding-bottom: 76px;
+}
+
+.stage--fullbleed {
+  height: 100%;
+  min-height: 100dvh;
+  padding: 0;
+  justify-content: space-between;
+}
+
+@media (min-width: 431px) {
+  .stage--fullbleed {
+    min-height: min(92dvh, 880px);
+  }
+}
+
+/* ─── Editorial Smoked Glass Card ─── */
+.glass {
+  background: var(--surface-glass);
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  border: 1px solid var(--surface-border);
+  border-radius: 28px;
+  box-shadow:
+    var(--shadow-deep),
+    inset 0 1px 0 var(--surface-highlight);
+}
+
+/* ─── Section Eyebrow / Chip ─── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(227, 194, 132, 0.08);
+  border: 1px solid rgba(227, 194, 132, 0.28);
+  color: var(--gold-bright);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #f8e5bd 0%, #dfc083 55%, #caa159 100%);
+  color: #0b1024;
+  border: 1px solid rgba(255, 245, 222, 0.5);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow:
+    0 10px 28px rgba(199, 159, 89, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), filter 0.25s ease;
+  user-select: none;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 12px 34px rgba(227, 194, 132, 0.36);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  background: rgba(244, 247, 255, 0.05);
+  color: var(--moon-soft);
+  border: 1px solid rgba(207, 217, 242, 0.22);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  user-select: none;
+}
+
+.btn-ghost:hover {
+  background: rgba(244, 247, 255, 0.1);
+  border-color: rgba(227, 194, 132, 0.45);
+  color: var(--gold-bright);
+}
+
+.btn-ghost:active {
+  transform: scale(0.96);
+}
+
+/* ─── Delicate Divider ─── */
+.gold-divider {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+  margin: 0 auto;
+}
+
+/* ─── Animations ─── */
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes eqBar {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+.anim-breathe { animation: softPulse 2.8s ease-in-out infinite; }
+.anim-float { animation: gentleFloat 4.2s ease-in-out infinite; }
+.anim-spin { animation: spinSlow 9s linear infinite; }
+.anim-spin-paused { animation-play-state: paused; }
+
+/* ─── Typography Helpers ─── */
+.text-serif-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    110deg,
+    var(--moon-pure) 0%,
+    var(--gold-bright) 28%,
+    var(--moon-pure) 52%,
+    var(--gold-main) 78%,
+    var(--moon-pure) 100%
+  );
+  background-size: 220% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textShimmer 5.5s linear infinite;
+}
+
+@keyframes textShimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ─── Fixed Player Anchoring ─── */
+.player-anchor {
+  position: absolute;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 14px;
+  right: 14px;
+  z-index: 90;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.player-anchor > * {
+  pointer-events: auto;
+}
+
+/* ─── Thin Custom Scrollbars ─── */
+.app-shell__scroll::-webkit-scrollbar,
+.soft-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.app-shell__scroll::-webkit-scrollbar-track,
+.soft-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-shell__scroll::-webkit-scrollbar-thumb,
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgba(227, 194, 132, 0.25);
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-star, .shooting-star, .gold-shimmer-text, .anim-float, .anim-breathe, .anim-spin {
+    animation: none !important;
+  }
+}
